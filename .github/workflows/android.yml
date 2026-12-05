@@ -1,0 +1,46 @@
+name: Build O'TOP
+
+on:
+  push:
+    branches: [ main, dev ]
+    paths-ignore: [ 'web/**', 'server/**', '**.md' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.14.3' }
+
+      - name: Déchiffrer la clé de signature
+        env: { OTOP_KEY_PASS: "${{ secrets.OTOP_KEY_PASS }}" }
+        run: |
+          if [ -n "$OTOP_KEY_PASS" ]; then openssl aes-256-cbc -d -pbkdf2 -in app/otop.jks.enc -out app/otop.jks -pass env:OTOP_KEY_PASS && echo "Clé O'TOP prête"; else echo "Pas de secret OTOP_KEY_PASS : APK signée avec une clé de test"; fi
+
+      - name: Compiler l'APK (légère, optimisée)
+        env: { OTOP_KEY_PASS: "${{ secrets.OTOP_KEY_PASS }}" }
+        run: |
+          gradle :app:assembleRelease --stacktrace
+          cp app/build/outputs/apk/release/app-release.apk OTOP-${{ github.run_number }}.apk
+          ls -la OTOP-${{ github.run_number }}.apk
+
+      - name: Publier l'APK
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: O'TOP 1.0.${{ github.run_number }}
+          body: APK O'TOP à installer directement sur un téléphone Android.
+          make_latest: true
+          files: OTOP-${{ github.run_number }}.apk
+
+      - uses: actions/upload-artifact@v4
+        with: { name: OTOP-apk, path: "OTOP-${{ github.run_number }}.apk", retention-days: 30 }

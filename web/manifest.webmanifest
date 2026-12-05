@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "O'TOP — la tontine digitale",
+  "short_name": "O'TOP",
+  "description": "Confiance, transparence et suivi en temps réel pour tous les membres de la tontine.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#126B5D",
+  "background_color": "#FFFFFF",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
