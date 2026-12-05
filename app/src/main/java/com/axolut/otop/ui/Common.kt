@@ -205,7 +205,7 @@ fun ScoreBadge(score: Int?, count: Int) {
         else -> C.badSoft to C.bad
     }
     Column(Modifier.clip(RoundedCornerShape(12.dp)).background(bg).padding(horizontal = 10.dp, vertical = 5.dp).widthIn(min = 72.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(if (score == null) t("new") else "$score %", color = fg, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+        Text(if (score == null) t("new_label") else "$score %", color = fg, fontWeight = FontWeight.Bold, fontSize = 16.sp)
         Text(if (score == null) t("score") else t("punctuality_n", count), color = fg, fontSize = 11.sp)
     }
 }

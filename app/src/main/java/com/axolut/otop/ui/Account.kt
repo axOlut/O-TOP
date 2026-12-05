@@ -121,7 +121,7 @@ fun ProfileScreen(first: Boolean, onDone: () -> Unit) {
             if (first) Text(t("profile_first"), color = C.muted)
             Field(t("full_name"), name, { name = it }, hint = t("name_hint"))
             Field(t("phone"), phone, { phone = it }, phone = true, hint = t("phone_hint"), placeholder = "6XX XX XX XX")
-            BigButton(t(if (first) "continue" else "save"), Modifier.fillMaxWidth(), enabled = !busy && name.trim().length >= 2) {
+            BigButton(t(if (first) "continue_btn" else "save"), Modifier.fillMaxWidth(), enabled = !busy && name.trim().length >= 2) {
                 busy = true
                 scope.launch {
                     try { Prefs.me = Api.call("/api/me/update", json("name" to name.trim(), "phone" to phone.trim())); ctx.toast(ctx.tx("saved")); onDone() }

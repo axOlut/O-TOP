@@ -20,7 +20,7 @@
     <string name="cancel">Annuler</string>
     <string name="confirm">Confirmer</string>
     <string name="save">Enregistrer</string>
-    <string name="continue">Continuer</string>
+    <string name="continue_btn">Continuer</string>
     <string name="add">Ajouter</string>
     <string name="copy">Copier</string>
     <string name="copied">Copié</string>
@@ -38,7 +38,7 @@
     <string name="no_tontine">Aucune tontine pour le moment. Crée la tienne ou rejoins celle d\'un proche avec son code.</string>
     <string name="offline">Pas de connexion : tu vois les dernières informations reçues.</string>
     <string name="score">Ponctualité</string>
-    <string name="new">Nouveau</string>
+    <string name="new_label">Nouveau</string>
     <string name="punctuality_n">%1$s cotisation(s)</string>
     <string name="score_help">Part des cotisations payées à l\'heure, dans toutes ses tontines O\'TOP</string>
     <string name="waiting_admission">En attente d\'admission</string>
@@ -297,7 +297,7 @@
     <string name="receipt_valid">Reçu authentique, enregistré dans O\'TOP</string>
     <string name="receipt_invalid">Reçu introuvable : il n\'a pas été émis par O\'TOP.</string>
     <string name="tontine">Tontine</string>
-    <string name="for">Pour</string>
+    <string name="for_label">Pour</string>
     <string name="confirmed_by">Confirmé par</string>
     <string name="your_profile">Ton profil</string>
     <string name="profile">Profil</string>

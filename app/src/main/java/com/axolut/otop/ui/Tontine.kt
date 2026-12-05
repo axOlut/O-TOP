@@ -468,7 +468,7 @@ private fun MemberSheet(x: TView, m: JSONObject, reload: () -> Unit, onDismiss: 
         KV(listOfNotNull(
             t("role") to ctx.tx("role_" + m.str("role")),
             t("turn") to if (pos > 0) (x.rounds.getOrNull(pos - 1)?.let { "$pos · ${ctx.dateShort(it.str("date"))}" } ?: "$pos") else "–",
-            t("score") to if (m.optBoolean("offline")) "–" else m.intOrNull("score")?.let { "$it % (${m.optInt("count")})" } ?: ctx.tx("new"),
+            t("score") to if (m.optBoolean("offline")) "–" else m.intOrNull("score")?.let { "$it % (${m.optInt("count")})" } ?: ctx.tx("new_label"),
             t("late_n") to m.optInt("late").toString(),
             if (m.optInt("penaltyDue") > 0) t("penalty_due_k") to money(m.optInt("penaltyDue")) else null,
             if (m.str("guarantor").isNotEmpty()) t("guarantor") to m.str("guarantor") else null,
@@ -539,7 +539,7 @@ private fun VotesTab(x: TView, reload: () -> Unit) {
                 Text(v.str("title"), fontWeight = FontWeight.Bold)
                 if (v.str("kind") == "admit") {
                     val p = x.m(payload.str("member"))
-                    if (p.str("name") != "?") Text("${t("score")} : ${p.intOrNull("score")?.let { "$it % (${p.optInt("count")})" } ?: t("new")}" +
+                    if (p.str("name") != "?") Text("${t("score")} : ${p.intOrNull("score")?.let { "$it % (${p.optInt("count")})" } ?: t("new_label")}" +
                         (p.str("guarantor").takeIf { it.isNotEmpty() }?.let { " · ${t("guarantor")} : $it" } ?: ""), color = C.muted, fontSize = 13.sp)
                 }
                 Text(if (v.str("kind") == "swap") t("swap_rule") else t("majority_rule", (v.optInt("voters") - if (v.str("kind") == "free") 0 else 1) / 2 + 1), color = C.muted, fontSize = 13.sp)

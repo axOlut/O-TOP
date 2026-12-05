@@ -19,7 +19,7 @@
     <string name="cancel">Cancel</string>
     <string name="confirm">Confirm</string>
     <string name="save">Save</string>
-    <string name="continue">Continue</string>
+    <string name="continue_btn">Continue</string>
     <string name="add">Add</string>
     <string name="copy">Copy</string>
     <string name="copied">Copied</string>
@@ -37,7 +37,7 @@
     <string name="no_tontine">No tontine yet. Create yours or join one with its code.</string>
     <string name="offline">No connection: you\'re seeing the latest information received.</string>
     <string name="score">Punctuality</string>
-    <string name="new">New</string>
+    <string name="new_label">New</string>
     <string name="punctuality_n">%1$s contribution(s)</string>
     <string name="score_help">Share of contributions paid on time, across all O\'TOP tontines</string>
     <string name="waiting_admission">Waiting for admission</string>
@@ -296,7 +296,7 @@
     <string name="receipt_valid">Genuine receipt, recorded in O\'TOP</string>
     <string name="receipt_invalid">Receipt not found: it wasn\'t issued by O\'TOP.</string>
     <string name="tontine">Tontine</string>
-    <string name="for">For</string>
+    <string name="for_label">For</string>
     <string name="confirmed_by">Confirmed by</string>
     <string name="your_profile">Your profile</string>
     <string name="profile">Profile</string>

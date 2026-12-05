@@ -213,7 +213,7 @@ async function home() {
 }
 function scoreBadge(score, count) {
     return h("div", { class: "score " + (score == null ? "new" : score >= 90 ? "good" : score >= 70 ? "mid" : "low"), title: s("score_help") },
-        h("b", {}, score == null ? s("new") : score + " %"), h("small", {}, score == null ? s("score") : s("punctuality_n", count)));
+        h("b", {}, score == null ? s("new_label") : score + " %"), h("small", {}, score == null ? s("score") : s("punctuality_n", count)));
 }
 function tontineCard(t) {
     const sub = [];
@@ -617,7 +617,7 @@ function memberSheet(m) {
     }
     sheet(m.name,
         h("div", { class: "kv" }, kv(s("role"), s("role_" + m.role)), kv(s("turn"), m.position > 0 ? (T.rounds[m.position - 1] ? `${m.position} · ${dateFmt(T.rounds[m.position - 1].date, { day: "numeric", month: "short" })}` : String(m.position)) : "–"),
-            kv(s("score"), m.offline ? "–" : m.score == null ? s("new") : `${m.score} % (${m.count})`), kv(s("late_n"), String(m.late)),
+            kv(s("score"), m.offline ? "–" : m.score == null ? s("new_label") : `${m.score} % (${m.count})`), kv(s("late_n"), String(m.late)),
             m.penaltyDue ? kv(s("penalty_due_k"), money(m.penaltyDue)) : null, m.guarantor ? kv(s("guarantor"), m.guarantor) : null,
             m.momo ? kv(s("momo_short"), m.momo) : null, kv(s("joined"), dateFmt(m.joined)), m.rulesAt ? kv(s("rules_accepted"), timeFmt(m.rulesAt)) : null),
         ...acts);
@@ -677,7 +677,7 @@ function tabVotes(body) {
         body.append(h("div", { class: "card stack vote " + v.status },
             h("div", { class: "row between" }, h("span", { class: "tag " + (v.status === "passed" ? "ok" : v.status === "rejected" ? "warn" : "") }, s("vs_" + v.status)), h("small", { class: "muted" }, timeFmt(v.created))),
             h("b", {}, v.title),
-            pend && pend.name !== "?" ? h("small", { class: "muted" }, s("score"), " : ", pend.score == null ? s("new") : `${pend.score} % (${pend.count})`, pend.guarantor ? ` · ${s("guarantor")} : ${pend.guarantor}` : "") : null,
+            pend && pend.name !== "?" ? h("small", { class: "muted" }, s("score"), " : ", pend.score == null ? s("new_label") : `${pend.score} % (${pend.count})`, pend.guarantor ? ` · ${s("guarantor")} : ${pend.guarantor}` : "") : null,
             v.kind === "swap" ? h("small", { class: "muted" }, s("swap_rule")) : h("small", { class: "muted" }, s("majority_rule", Math.floor((v.voters - (v.kind === "free" ? 0 : 1)) / 2) + 1)),
             h("div", { class: "votebar" }, h("span", { class: "yes" }, `${s("yes")} ${v.yes}`), h("span", { class: "no" }, `${s("no")} ${v.no}`), v.mine ? h("small", {}, s("you_voted", s(v.mine))) : null),
             ...acts));
@@ -831,7 +831,7 @@ async function receiptScreen(code) {
         const r = await (await fetch(API + "/api/receipt/" + code)).json();
         if (r.error) throw new Error();
         box.replaceChildren(h("div", { class: "verified" }, "✓ ", s("receipt_valid")), h("div", { class: "kv" }, kv(s("receipt"), r.code), kv(s("tontine"), r.tontine), kv(s("member"), r.member),
-            kv(s("amount"), money(r.amount)), kv(s("for"), r.round ? s("round_n", r.round) : s("kind_" + r.kind)), kv(s("confirmed_by"), r.confirmer || "—"), kv(s("date"), timeFmt(r.confirmedAt))));
+            kv(s("amount"), money(r.amount)), kv(s("for_label"), r.round ? s("round_n", r.round) : s("kind_" + r.kind)), kv(s("confirmed_by"), r.confirmer || "—"), kv(s("date"), timeFmt(r.confirmedAt))));
     } catch (e) { box.replaceChildren(h("div", { class: "verified bad" }, "✕ ", s("receipt_invalid"))); }
 }
 
@@ -840,7 +840,7 @@ function profileScreen(first) {
     const me = store.get("me") || {};
     const name = h("input", { maxlength: 60, value: me.name || "", autocomplete: "name" });
     const phone = h("input", { inputmode: "tel", value: me.phone || "", placeholder: "6XX XX XX XX", autocomplete: "tel" });
-    const btn = h("button", { class: "btn wide", type: "submit" }, s(first ? "continue" : "save"));
+    const btn = h("button", { class: "btn wide", type: "submit" }, s(first ? "continue_btn" : "save"));
     const go = busyBtn(btn, async () => {
         const u = await api("/api/me/update", { name: name.value, phone: phone.value });
         store.set("me", u); toast(s("saved"));
