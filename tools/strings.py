@@ -171,7 +171,7 @@ def android():
         p = os.path.join(R, "app", "src", "main", "res", d)
         os.makedirs(p, exist_ok=True)
         lines = ['<?xml version="1.0" encoding="utf-8"?>', "<!-- Généré par tools/strings.py — ne pas modifier à la main. -->", "<resources>"]
-        if i == 0: lines.append('    <string name="app_name">O\'TOP</string>')
+        if i == 0: lines.append('    <string name="app_name">O\\\'TOP</string>')
         for k, v in T.items():
             x = escape(v[i]).replace("'", "\\'").replace('"', '\\"').replace("\n", "\\n").replace("@", "\\@").replace("?", "\\?") if False else escape(v[i]).replace("\\", "\\\\").replace("'", "\\'").replace('"', '\\"').replace("\n", "\\n")
             if x.startswith("@") or x.startswith("?"): x = "\\" + x

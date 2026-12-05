@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Généré par tools/strings.py — ne pas modifier à la main. -->
 <resources>
-    <string name="app_name">O'TOP</string>
+    <string name="app_name">O\'TOP</string>
     <string name="welcome">Bienvenue sur O\'TOP</string>
     <string name="tagline">La tontine digitale. Ensemble, franchissons les étapes.</string>
     <string name="pitch1">Qui a payé, qui reçoit, quand : tout le monde voit tout, en temps réel.</string>
